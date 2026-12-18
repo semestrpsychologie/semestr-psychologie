@@ -925,3 +925,50 @@
     margin:7px 9px 14px 3px!important;
   }
 }
+
+
+/* Section 03 — prevent the heading and body copy from colliding at narrow widths. */
+#o-nas.about{
+  display:grid;
+  grid-template-columns:45px minmax(0,1.05fr) minmax(280px,.95fr);
+  column-gap:clamp(20px,3vw,42px);
+  row-gap:24px;
+  align-items:start;
+}
+#o-nas.about > *{min-width:0}
+#o-nas.about > div:nth-child(2){min-width:0}
+#o-nas.about h2{
+  max-width:100%;
+  font-size:clamp(38px,4.7vw,64px);
+  line-height:1.08;
+  letter-spacing:-.035em;
+  overflow-wrap:normal;
+  word-break:normal;
+  margin:0;
+}
+#o-nas .about-copy{
+  min-width:0;
+  padding-top:clamp(8px,2.4vw,36px);
+}
+#o-nas .about-copy p{
+  max-width:54ch;
+  margin:0 0 1.15em;
+  font-size:clamp(12px,1vw,14px);
+  line-height:1.9;
+  overflow-wrap:break-word;
+}
+@media(max-width:900px){
+  #o-nas.about{
+    grid-template-columns:34px minmax(0,1fr);
+    column-gap:18px;
+    row-gap:22px;
+  }
+  #o-nas.about > div:nth-child(2),
+  #o-nas .about-copy{grid-column:2}
+  #o-nas.about h2{font-size:clamp(42px,7vw,62px)}
+  #o-nas .about-copy{padding-top:0;max-width:65ch}
+}
+@media(max-width:480px){
+  #o-nas.about{grid-template-columns:26px minmax(0,1fr);column-gap:13px}
+  #o-nas.about h2{font-size:clamp(37px,9vw,46px);line-height:1.1}
+}
