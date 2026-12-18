@@ -320,3 +320,31 @@
   .editorial-team,.leadership-team{padding:3px}
   .editorial-team .team-person,.leadership-team .team-person{backdrop-filter:none}
 }
+
+
+/* Watercolor reset: one continuous canvas behind the complete team hierarchy. */
+.team-hierarchy{
+  position:relative;
+  isolation:isolate;
+  padding:22px;
+  border-radius:14px;
+  background:#f8f3f0 url("assets/editorial-watercolor.svg") center/100% 100% no-repeat;
+}
+.team-hierarchy .team-tier{position:relative;z-index:1}
+.team-hierarchy .team-tier-label{color:#594d58}
+.team-hierarchy .leadership-team,
+.team-hierarchy .editorial-team{
+  background:none!important;
+  background-image:none!important;
+  padding:0!important;
+}
+.team-hierarchy .team-person{
+  background:rgba(255,253,251,.58)!important;
+  background-image:none!important;
+  border-color:rgba(84,36,86,.32)!important;
+  box-shadow:0 3px 14px rgba(67,43,65,.045);
+  backdrop-filter:blur(0px);
+}
+@media(max-width:760px){
+  .team-hierarchy{padding:14px;background-size:auto 100%;background-position:center}
+}
