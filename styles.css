@@ -129,3 +129,8 @@
 .role-badge.role-finance{color:#557b50;border-color:#aac5a2;background:#f3f8f0}
 @media(max-width:900px){.editorial-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.leadership-team{grid-template-columns:1fr;max-width:none}.leadership-team .team-person{min-height:0}.editorial-team{grid-template-columns:1fr}.editorial-team .team-person{min-height:0}}
+
+
+/* Slightly stronger card outlines, with a subtler distinction for the wider editorial team. */
+.leadership-team .team-person{border-width:2px}
+.editorial-team .team-person{border-width:1.5px}
