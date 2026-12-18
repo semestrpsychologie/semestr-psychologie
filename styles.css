@@ -249,3 +249,15 @@
 .editorial-team .team-person:nth-child(10){background-position:100% 100%}
 @media(max-width:900px){.editorial-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.editorial-team{grid-template-columns:1fr}}
+
+
+/* Extend the watercolor paper treatment to the editorial leadership cards. */
+.leadership-team .team-person{
+  background-color:#f8f2f5;
+  background-image:url("assets/editorial-watercolor.svg");
+  background-repeat:no-repeat;
+  background-size:200% 100%;
+  background-clip:padding-box;
+}
+.leadership-team .team-person:nth-child(1){background-position:left center}
+.leadership-team .team-person:nth-child(2){background-position:right center}
