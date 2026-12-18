@@ -15,11 +15,7 @@
   background:repeating-linear-gradient(to bottom,#fff 0 2px,#d8d1d9 2px 3px);
   box-shadow:inset -3px 0 5px #5b4b5d35;
 }
-.pdf-cover::after{
-  content:"";position:absolute;z-index:0;left:0;right:0;bottom:-13px;height:13px;
-  transform:rotateX(90deg);transform-origin:center top;
-  background:linear-gradient(to bottom,#f8f6f8,#c9c1cb);
-}
+/* Bottom page-edge removed to avoid the detached-looking strip. */
 .pdf-cover img{
   position:relative;z-index:1;display:block;width:100%;height:auto;
   transform:translateZ(1px);box-shadow:inset -3px 0 5px #24162430,0 1px 2px #24162425;
