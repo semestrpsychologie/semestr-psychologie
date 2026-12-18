@@ -275,3 +275,48 @@
 .hero-actions .hero-button:active{transform:translateY(1px) scale(.98)}
 @media(max-width:760px){.hero-actions{gap:10px}.hero-actions .hero-button{min-height:52px;padding:16px 17px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hero-actions .hero-button,.hero-actions .order-copy span{transition:none}}
+
+
+/* Unified watercolor canvas: the artwork belongs to each grid, not to individual cards.
+   This keeps the washes continuous across every card and responsive layout. */
+.editorial-team{
+  position:relative;
+  isolation:isolate;
+  background-image:url("assets/editorial-watercolor.svg");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:100% 100%;
+  padding:4px;
+  border-radius:12px;
+}
+.editorial-team .team-person{
+  position:relative;
+  z-index:1;
+  background-image:none!important;
+  background-color:rgba(250,249,246,.40)!important;
+  backdrop-filter:blur(1px);
+  border-color:rgba(110,75,112,.38);
+}
+.leadership-team{
+  position:relative;
+  isolation:isolate;
+  background-image:url("assets/editorial-watercolor.svg");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:100% 100%;
+  padding:5px;
+  border-radius:12px;
+}
+.leadership-team .team-person{
+  background-image:none!important;
+  background-color:rgba(250,249,246,.40)!important;
+  backdrop-filter:blur(1px);
+  border-color:rgba(84,36,86,.65);
+}
+@media(max-width:900px){
+  .editorial-team{background-size:cover;background-position:center}
+}
+@media(max-width:760px){
+  .editorial-team,.leadership-team{padding:3px}
+  .editorial-team .team-person,.leadership-team .team-person{backdrop-filter:none}
+}
