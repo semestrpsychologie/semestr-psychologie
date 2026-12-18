@@ -134,3 +134,58 @@
 /* Slightly stronger card outlines, with a subtler distinction for the wider editorial team. */
 .leadership-team .team-person{border-width:2px}
 .editorial-team .team-person{border-width:1.5px}
+
+
+/* Rebuilt paperback mockup: one coherent book block, not detached paper strips. */
+.pdf-cover{
+  --book-depth: 9px;
+  position:relative;
+  display:block;
+  overflow:visible!important;
+  isolation:isolate;
+  transform:perspective(1100px) rotateY(-12deg) rotateZ(.6deg);
+  transform-style:preserve-3d;
+  transform-origin:center center;
+  margin:12px calc(var(--book-depth) + 13px) calc(var(--book-depth) + 13px) 5px;
+  filter:drop-shadow(13px 19px 13px rgba(34,20,37,.34));
+}
+.pdf-cover::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:2px;
+  bottom:2px;
+  left:100%;
+  width:var(--book-depth);
+  background:linear-gradient(90deg,#f8f6f7 0%,#d9d2db 72%,#bdb4c0 100%);
+  clip-path:polygon(0 0,100% 3%,100% 97%,0 100%);
+  border-right:1px solid rgba(75,58,79,.24);
+}
+.pdf-cover::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:2px;
+  right:calc(-1 * var(--book-depth));
+  bottom:calc(-1 * var(--book-depth));
+  height:var(--book-depth);
+  background:linear-gradient(180deg,#f5f2f5 0%,#d5ced7 100%);
+  clip-path:polygon(0 0,100% 0,94% 100%,0 100%);
+  border-bottom:1px solid rgba(75,58,79,.2);
+}
+.pdf-cover img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:1px 2px 2px 1px;
+  box-shadow:inset -3px 0 5px rgba(30,18,33,.2),0 1px 2px rgba(30,18,33,.2);
+}
+.hero-cover .pdf-cover{--book-depth:11px;margin:14px 30px 28px 5px}
+.issue-card .pdf-cover{--book-depth:7px;margin:9px 22px 22px 4px}
+@media(max-width:760px){
+  .pdf-cover{--book-depth:7px;transform:perspective(900px) rotateY(-10deg) rotateZ(.5deg)}
+  .hero-cover .pdf-cover{--book-depth:9px;margin-right:25px}
+  .issue-card .pdf-cover{--book-depth:6px;margin-right:19px}
+}
