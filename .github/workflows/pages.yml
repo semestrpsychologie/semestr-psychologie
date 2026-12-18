@@ -36,9 +36,10 @@ jobs:
           pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/spanek.pdf assets/covers/spanek
           pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/dusevni-nemoci.pdf assets/covers/dusevni-nemoci
           pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/mosty.pdf assets/covers/mosty
-          # Trim the outer 4% of each page to remove printer/crop marks at the corners.
+          # Remove the white paper surround so the cover image begins at the printed artwork.
+          # A small fuzz tolerance accounts for off-white paper and scanner variation.
           for cover in assets/covers/*.jpg; do
-            magick "$cover" -gravity center -crop 92%x92%+0+0 +repage "$cover"
+            magick "$cover" -fuzz 10% -trim +repage "$cover"
           done
       - name: Configure Pages
         uses: actions/configure-pages@v5
