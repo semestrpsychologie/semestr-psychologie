@@ -708,3 +708,44 @@
 @media(max-width:760px){
   #kontakt .contact-row::after{height:48px;opacity:.62}
 }
+
+
+/* Homepage: richer watercolor pigment, keeping the washes soft and organic. */
+.hero::before{
+  opacity:.78;
+  filter:saturate(1.28) contrast(1.04);
+  background-size:680px 383px;
+  mask-image:radial-gradient(ellipse at 48% 48%,#000 48%,rgba(0,0,0,.88) 65%,transparent 84%);
+}
+.hero::after{
+  opacity:.75;
+  filter:saturate(1.25) contrast(1.04);
+  background-size:730px 411px;
+  mask-image:radial-gradient(ellipse at 50% 50%,#000 46%,rgba(0,0,0,.86) 64%,transparent 84%);
+}
+.hero-cover::before{
+  opacity:.52;
+  filter:saturate(1.22);
+  background-size:590px 332px;
+}
+.hero>div:first-child::before{
+  opacity:.64;
+  filter:saturate(1.2) contrast(1.03);
+}
+.hero-cover::after{
+  opacity:.58;
+  filter:saturate(1.22) contrast(1.02);
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 13% 20%,rgba(194,157,211,.25),transparent 39%),
+    radial-gradient(ellipse at 82% 72%,rgba(226,163,181,.23),transparent 41%),
+    radial-gradient(ellipse at 48% 8%,rgba(232,207,174,.12),transparent 35%);
+}
+@media(max-width:760px){
+  .hero::before{opacity:.57;filter:saturate(1.15)}
+  .hero::after{opacity:.55;filter:saturate(1.15)}
+  .hero-cover::before{opacity:.36}
+  .hero>div:first-child::before{opacity:.44}
+  .hero-cover::after{opacity:.4}
+}
