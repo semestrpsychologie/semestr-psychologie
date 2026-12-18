@@ -861,3 +861,67 @@
   .hero-actions .order-copy::before{inset:-9px -11px!important}
   .hero-actions .order-copy::after{inset:-7px -9px}
 }
+
+
+/* Match the front-page featured cover to the archive's restrained 3D book mockup. */
+.hero-cover .pdf-cover{
+  display:block!important;
+  position:relative!important;
+  width:calc(100% - 18px)!important;
+  height:auto!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+  perspective:1000px!important;
+  transform:perspective(1000px) rotateY(-7deg) rotateZ(.35deg)!important;
+  transform-origin:center center!important;
+  margin:10px 12px 18px 4px!important;
+  filter:drop-shadow(9px 13px 12px rgba(37,23,42,.19))!important;
+  clip-path:none!important;
+}
+.hero-cover .pdf-cover img{
+  display:block!important;
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center top!important;
+  transform:none!important;
+  border-radius:1px!important;
+  box-shadow:0 0 0 1px rgba(45,28,47,.12)!important;
+}
+.hero-cover .pdf-cover::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:1!important;
+  top:3px!important;
+  right:-8px!important;
+  bottom:3px!important;
+  width:8px!important;
+  background:linear-gradient(90deg,#d9d1d7 0%,#f7f2ed 35%,#bdb3bd 100%)!important;
+  transform:skewY(-1deg)!important;
+  box-shadow:2px 1px 3px rgba(30,20,34,.16)!important;
+}
+.hero-cover .pdf-cover::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:4px!important;
+  right:-7px!important;
+  bottom:-7px!important;
+  height:8px!important;
+  background:linear-gradient(180deg,#eee8e9,#c8bec8)!important;
+  transform:skewX(-8deg)!important;
+  box-shadow:2px 4px 5px rgba(30,20,34,.12)!important;
+}
+@media(max-width:760px){
+  .hero-cover .pdf-cover{
+    width:calc(100% - 14px)!important;
+    transform:perspective(1000px) rotateY(-5deg) rotateZ(.2deg)!important;
+    margin:7px 9px 14px 3px!important;
+  }
+}
