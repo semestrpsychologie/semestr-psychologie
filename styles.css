@@ -548,3 +548,56 @@
 @media(prefers-reduced-motion:reduce){
   .hero-actions .order-copy,.hero-actions .order-copy::before{transition:none}
 }
+
+
+/* Richer watercolor on the opening page: layered pigment blooms around the title and cover. */
+.hero>div:first-child{
+  position:relative;
+  isolation:isolate;
+}
+.hero>div:first-child::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:390px;
+  height:330px;
+  left:-105px;
+  top:-55px;
+  background:url("assets/editorial-watercolor.svg") 9% 12%/660px 371px no-repeat;
+  opacity:.48;
+  filter:saturate(1.05);
+  transform:rotate(-8deg);
+  mask-image:radial-gradient(ellipse at 48% 48%,#000 34%,rgba(0,0,0,.8) 58%,transparent 78%);
+}
+.hero-cover::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:310px;
+  height:390px;
+  right:-92px;
+  top:-55px;
+  background:url("assets/editorial-watercolor.svg") 88% 42%/680px 383px no-repeat;
+  opacity:.43;
+  filter:saturate(1.08);
+  transform:rotate(9deg);
+  mask-image:radial-gradient(ellipse at 48% 48%,#000 32%,rgba(0,0,0,.78) 57%,transparent 79%);
+}
+/* A faint wash ties both halves together without tinting the text or cover. */
+.hero{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(210,184,218,.16),transparent 34%),
+    radial-gradient(ellipse at 82% 78%,rgba(231,190,190,.15),transparent 36%);
+}
+@media(max-width:760px){
+  .hero>div:first-child::before{
+    width:270px;height:245px;left:-75px;top:-35px;
+    background-size:480px 270px;opacity:.38;
+  }
+  .hero-cover::after{
+    width:220px;height:285px;right:-60px;top:-25px;
+    background-size:500px 281px;opacity:.32;
+  }
+}
