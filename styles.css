@@ -417,3 +417,47 @@
 #kontakt .contact-row:nth-of-type(4)::after{filter:hue-rotate(155deg)}
 #kontakt .contact-row:nth-of-type(5)::after{filter:hue-rotate(225deg)}
 #kontakt .contact-row:nth-of-type(6)::after{filter:hue-rotate(285deg)}
+
+
+/* More expressive, but still airy, watercolor treatment for the front page. */
+.hero::before{
+  width:310px;
+  height:235px;
+  left:-2%;
+  top:0;
+  opacity:.56;
+  background-size:590px 332px;
+  background-position:7% 7%;
+  transform:rotate(-9deg);
+  mask-image:radial-gradient(ellipse,#000 43%,rgba(0,0,0,.8) 58%,transparent 78%);
+}
+.hero::after{
+  width:340px;
+  height:255px;
+  right:-2%;
+  bottom:-2%;
+  opacity:.53;
+  background-size:640px 360px;
+  background-position:91% 87%;
+  transform:rotate(8deg);
+  mask-image:radial-gradient(ellipse,#000 40%,rgba(0,0,0,.78) 58%,transparent 79%);
+}
+.hero-cover{position:relative}
+.hero-cover::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:210px;
+  height:270px;
+  left:-62px;
+  top:12%;
+  background:url("assets/editorial-watercolor.svg") 8% 42%/520px 293px no-repeat;
+  opacity:.34;
+  pointer-events:none;
+  mask-image:radial-gradient(ellipse,#000 35%,transparent 75%);
+}
+@media(max-width:760px){
+ .hero::before{width:190px;height:150px;left:-9%;top:-2%;opacity:.4;background-size:420px 236px}
+ .hero::after{width:205px;height:160px;right:-8%;bottom:-1%;opacity:.4;background-size:460px 259px}
+ .hero-cover::before{width:135px;height:190px;left:-32px;opacity:.25}
+}
