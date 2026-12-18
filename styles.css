@@ -111,3 +111,21 @@
 .team article{border:1px solid #e2d9e3}
 .role-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
 .role-badge{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #d8c6d9;border-radius:6px;color:var(--p);background:#faf6fa;font:600 8px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+
+/* Editorial hierarchy and role-specific color system */
+.team-hierarchy{display:grid;gap:34px}
+.team-tier-label{margin:0 0 13px;font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+.leadership-team{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px;margin:0 auto 8px}
+.leadership-team .team-person{min-height:132px;padding:25px 26px;border:1px solid #542456;background:#f7f1f7;box-shadow:0 8px 22px rgba(62,25,68,.07)}
+.leadership-team .team-person h3{font-size:25px}
+.editorial-team{grid-template-columns:repeat(3,minmax(0,1fr))}
+.editorial-team .team-person{min-height:112px;padding:19px;border:1px solid #e2d9e3;background:#fff}
+.role-badge{border-width:1px;border-style:solid;border-radius:6px;padding:5px 9px;font-size:8px;letter-spacing:.06em}
+.role-badge.role-chief{color:#542456;border-color:#542456;background:#f4eaf5}
+.role-badge.role-editor{color:#a94f83;border-color:#dba9c8;background:#fff5fa}
+.role-badge.role-pr{color:#287b79;border-color:#8fc5c1;background:#eff9f7}
+.role-badge.role-proof{color:#9a6b24;border-color:#d9bd82;background:#fff9ed}
+.role-badge.role-design{color:#526a9a;border-color:#aab9d8;background:#f1f4fb}
+.role-badge.role-finance{color:#557b50;border-color:#aac5a2;background:#f3f8f0}
+@media(max-width:900px){.editorial-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.leadership-team{grid-template-columns:1fr;max-width:none}.leadership-team .team-person{min-height:0}.editorial-team{grid-template-columns:1fr}.editorial-team .team-person{min-height:0}}
