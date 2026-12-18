@@ -1,29 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" width="1600" height="620">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <defs>
-  <linearGradient id="paper" x2="0.8" y2="1">
-    <stop stop-color="#fbf6f2"/><stop offset=".48" stop-color="#f8f1ed"/><stop offset="1" stop-color="#f5f0ec"/>
-  </linearGradient>
-  <filter id="pigment" x="-12%" y="-15%" width="124%" height="130%">
-    <feTurbulence type="fractalNoise" baseFrequency=".018 .032" numOctaves="4" seed="23" result="grain"/>
-    <feDisplacementMap in="SourceGraphic" in2="grain" scale="15" xChannelSelector="R" yChannelSelector="G" result="edge"/>
-    <feGaussianBlur in="edge" stdDeviation="1.2" result="softedge"/>
-    <feBlend in="edge" in2="softedge" mode="multiply"/>
-  </filter>
-  <radialGradient id="lavender"><stop stop-color="#bda4d1" stop-opacity=".68"/><stop offset=".65" stop-color="#c9b5d8" stop-opacity=".47"/><stop offset="1" stop-color="#c9b5d8" stop-opacity="0"/></radialGradient>
-  <radialGradient id="rose"><stop stop-color="#d99eaf" stop-opacity=".62"/><stop offset=".72" stop-color="#e4b7c2" stop-opacity=".4"/><stop offset="1" stop-color="#e4b7c2" stop-opacity="0"/></radialGradient>
-  <radialGradient id="sage"><stop stop-color="#9eb69d" stop-opacity=".58"/><stop offset=".7" stop-color="#b8c9b2" stop-opacity=".36"/><stop offset="1" stop-color="#b8c9b2" stop-opacity="0"/></radialGradient>
-  <radialGradient id="ochre"><stop stop-color="#d8b18e" stop-opacity=".55"/><stop offset=".72" stop-color="#e7c9a9" stop-opacity=".34"/><stop offset="1" stop-color="#e7c9a9" stop-opacity="0"/></radialGradient>
-  <radialGradient id="blue"><stop stop-color="#9eafcc" stop-opacity=".52"/><stop offset=".72" stop-color="#bdc8dc" stop-opacity=".3"/><stop offset="1" stop-color="#bdc8dc" stop-opacity="0"/></radialGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#faf5f2"/><stop offset=".55" stop-color="#f8f2ef"/><stop offset="1" stop-color="#f4f0ed"/></linearGradient>
+ <radialGradient id="lav"><stop stop-color="#b9a0ce" stop-opacity=".78"/><stop offset=".55" stop-color="#c8b3d8" stop-opacity=".48"/><stop offset="1" stop-color="#d8c8e1" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rose"><stop stop-color="#d69aab" stop-opacity=".72"/><stop offset=".6" stop-color="#e4b7c1" stop-opacity=".42"/><stop offset="1" stop-color="#e9cbd1" stop-opacity="0"/></radialGradient>
+ <radialGradient id="sage"><stop stop-color="#9eb69b" stop-opacity=".7"/><stop offset=".62" stop-color="#b9cbb5" stop-opacity=".4"/><stop offset="1" stop-color="#cbd8c5" stop-opacity="0"/></radialGradient>
+ <radialGradient id="ochre"><stop stop-color="#d9b18d" stop-opacity=".65"/><stop offset=".62" stop-color="#e9c9a9" stop-opacity=".38"/><stop offset="1" stop-color="#efddc9" stop-opacity="0"/></radialGradient>
+ <radialGradient id="blue"><stop stop-color="#9eafcc" stop-opacity=".65"/><stop offset=".62" stop-color="#bdc9dc" stop-opacity=".36"/><stop offset="1" stop-color="#d2d9e5" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="1600" height="620" fill="url(#paper)"/>
-<!-- Broad, uneven pigment blooms with overlapping wet edges -->
-<g filter="url(#pigment)">
- <path d="M-70 90 C80 5 205 35 300 92 C390 145 480 105 555 70 C670 10 770 65 825 145 C875 220 790 300 680 292 C560 285 495 365 365 330 C235 294 175 370 65 300 C-20 245 -110 190 -70 90Z" fill="url(#lavender)"/>
- <path d="M250 290 C355 205 460 245 535 300 C615 360 720 315 805 270 C910 210 1030 275 1055 365 C1080 465 950 520 850 485 C735 445 660 555 535 510 C410 465 325 550 240 455 C190 400 190 340 250 290Z" fill="url(#rose)"/>
- <path d="M820 35 C925 -15 1040 40 1090 110 C1155 200 1265 135 1350 105 C1460 65 1585 115 1650 220 L1650 365 C1530 315 1435 385 1320 340 C1200 290 1120 390 1010 325 C900 260 780 165 820 35Z" fill="url(#blue)"/>
- <path d="M1040 330 C1145 260 1260 305 1325 365 C1400 435 1515 375 1640 430 L1640 690 L1040 690 C990 585 950 405 1040 330Z" fill="url(#ochre)"/>
- <path d="M-70 405 C65 330 170 390 235 450 C320 530 425 465 500 430 C605 380 720 440 745 535 L745 690 L-70 690Z" fill="url(#sage)"/>
+<rect width="1600" height="900" fill="url(#paper)"/>
+<g>
+ <path d="M-100 100 C70 -20 230 20 340 110 C450 200 560 100 650 80 C790 45 900 160 850 275 C810 380 660 375 555 345 C420 305 340 430 205 360 C70 290 -130 270 -100 100Z" fill="url(#lav)"/>
+ <path d="M220 310 C340 210 475 260 555 350 C635 445 770 360 875 315 C1000 260 1110 370 1060 485 C1015 590 860 580 755 550 C620 510 515 655 375 585 C245 520 140 420 220 310Z" fill="url(#rose)"/>
+ <path d="M760 -90 C930 -10 1020 15 1125 105 C1245 210 1370 80 1505 120 C1650 160 1690 300 1580 380 C1450 470 1320 370 1205 400 C1080 435 980 330 910 250 C835 165 700 40 760 -90Z" fill="url(#blue)"/>
+ <path d="M1030 340 C1150 250 1280 320 1360 410 C1450 510 1550 425 1660 490 L1660 980 L1020 980 C970 790 900 470 1030 340Z" fill="url(#ochre)"/>
+ <path d="M-100 550 C40 420 190 470 285 565 C385 670 505 545 625 530 C755 515 830 650 760 770 C690 890 525 850 410 820 C260 780 165 930 20 850 C-90 785 -165 660 -100 550Z" fill="url(#sage)"/>
+ <path d="M600 650 C730 555 855 600 930 690 C1010 790 1115 700 1220 675 C1350 645 1440 760 1380 865 L560 930 C500 830 510 730 600 650Z" fill="url(#lav)" opacity=".7"/>
 </g>
-<!-- Fine pigment granulation, like pigment settling into textured paper -->
-<rect width="1600" height="620" filter="url(#granulation)" opacity=".42" style="mix-blend-mode:multiply"/>
 </svg>
