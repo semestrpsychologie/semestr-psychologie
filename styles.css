@@ -749,3 +749,58 @@
   .hero>div:first-child::before{opacity:.44}
   .hero-cover::after{opacity:.4}
 }
+
+
+/* Natural watercolor bleed beyond the physical-copy button edges. */
+.hero-actions .order-copy{
+  position:relative;
+  isolation:isolate;
+  overflow:visible!important;
+  z-index:0;
+  background:#fffafc;
+}
+.hero-actions .order-copy::before{
+  z-index:-1;
+  inset:-25px -30px!important;
+  border-radius:42% 58% 47% 53% / 56% 39% 61% 44%;
+  opacity:0;
+  transform:scale(.62) rotate(-13deg);
+  filter:blur(7px) saturate(1.22);
+  transition:opacity .45s ease,transform 1.8s cubic-bezier(.16,.68,.22,1);
+}
+.hero-actions .order-copy::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:-18px -24px;
+  opacity:0;
+  transform:scale(.72) rotate(8deg);
+  border-radius:57% 43% 62% 38% / 42% 58% 39% 61%;
+  background:
+    radial-gradient(ellipse at 18% 45%,rgba(164,119,190,.65) 0 12%,transparent 34%),
+    radial-gradient(ellipse at 37% 15%,rgba(196,166,218,.66) 0 13%,transparent 35%),
+    radial-gradient(ellipse at 70% 30%,rgba(220,143,169,.62) 0 15%,transparent 37%),
+    radial-gradient(ellipse at 85% 72%,rgba(231,177,151,.55) 0 12%,transparent 34%),
+    radial-gradient(ellipse at 42% 83%,rgba(183,194,167,.48) 0 12%,transparent 35%);
+  filter:blur(5px) saturate(1.12);
+  transition:opacity .55s ease,transform 1.9s cubic-bezier(.16,.68,.22,1);
+}
+.hero-actions .order-copy:hover::before,
+.hero-actions .order-copy:focus-visible::before{
+  opacity:1;
+  transform:scale(1.12) rotate(5deg);
+}
+.hero-actions .order-copy:hover::after,
+.hero-actions .order-copy:focus-visible::after{
+  opacity:.95;
+  transform:scale(1.08) rotate(-5deg);
+}
+.hero-actions .order-copy>*{position:relative;z-index:2}
+@media(max-width:760px){
+  .hero-actions .order-copy::before{inset:-16px -19px!important}
+  .hero-actions .order-copy::after{inset:-13px -16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-actions .order-copy::before,.hero-actions .order-copy::after{transition:none}
+}
