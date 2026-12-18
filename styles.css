@@ -848,3 +848,16 @@
     margin:6px 10px 12px 2px!important;
   }
 }
+
+
+/* Slightly soften and tighten the watercolor bleed without removing it. */
+.hero-actions .order-copy::before{inset:-12px -15px!important}
+.hero-actions .order-copy::after{inset:-9px -12px}
+.hero-actions .order-copy:hover::before,
+.hero-actions .order-copy:focus-visible::before{opacity:.66}
+.hero-actions .order-copy:hover::after,
+.hero-actions .order-copy:focus-visible::after{opacity:.54}
+@media(max-width:760px){
+  .hero-actions .order-copy::before{inset:-9px -11px!important}
+  .hero-actions .order-copy::after{inset:-7px -9px}
+}
