@@ -804,3 +804,33 @@
 @media(prefers-reduced-motion:reduce){
   .hero-actions .order-copy::before,.hero-actions .order-copy::after{transition:none}
 }
+
+
+/* Archive: show the complete original magazine cover, never crop to a fixed card ratio. */
+.issues-grid .issue-card .issue-image{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  width:100%;
+  height:auto;
+  min-height:0;
+  overflow:visible;
+  background:transparent;
+}
+.issues-grid .issue-card .issue-image img{
+  display:block;
+  width:100%;
+  height:auto!important;
+  max-height:460px;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center top;
+  border-radius:2px;
+  box-shadow:0 10px 24px rgba(37,23,42,.14);
+}
+@media(max-width:900px){
+  .issues-grid .issue-card .issue-image img{max-height:520px}
+}
+@media(max-width:760px){
+  .issues-grid .issue-card .issue-image img{max-height:360px}
+}
