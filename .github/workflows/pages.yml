@@ -22,7 +22,7 @@ jobs:
       - name: Install PDF tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y poppler-utils
+          sudo apt-get install -y poppler-utils imagemagick
       - name: Extract first-page cover images from magazine PDFs
         run: |
           mkdir -p assets/covers
@@ -36,6 +36,10 @@ jobs:
           pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/spanek.pdf assets/covers/spanek
           pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/dusevni-nemoci.pdf assets/covers/dusevni-nemoci
           pdftoppm -f 1 -l 1 -singlefile -jpeg -r 110 /tmp/mosty.pdf assets/covers/mosty
+          # Trim the outer 4% of each page to remove printer/crop marks at the corners.
+          for cover in assets/covers/*.jpg; do
+            magick "$cover" -gravity center -crop 92%x92%+0+0 +repage "$cover"
+          done
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
