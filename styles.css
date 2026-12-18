@@ -601,3 +601,41 @@
     background-size:500px 281px;opacity:.32;
   }
 }
+
+
+/* Stronger, more organic pigment bloom on the physical-copy button. */
+.hero-actions .order-copy{
+  background:#fffafc;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .65s ease,border-color .65s ease,background-color .65s ease;
+}
+.hero-actions .order-copy::before{
+  inset:-65%;
+  opacity:0;
+  transform:scale(.18) rotate(-24deg);
+  background:
+    radial-gradient(ellipse at 24% 48%,rgba(172,119,190,.88) 0 15%,rgba(172,119,190,.42) 27%,transparent 51%),
+    radial-gradient(ellipse at 67% 54%,rgba(224,139,166,.82) 0 17%,rgba(224,139,166,.38) 31%,transparent 54%),
+    radial-gradient(ellipse at 46% 20%,rgba(193,174,221,.9) 0 13%,rgba(193,174,221,.4) 26%,transparent 48%),
+    radial-gradient(ellipse at 84% 24%,rgba(239,184,147,.76) 0 12%,rgba(239,184,147,.32) 25%,transparent 46%),
+    radial-gradient(ellipse at 42% 82%,rgba(190,205,177,.68) 0 11%,transparent 39%);
+  filter:blur(4px) saturate(1.12);
+  transition:opacity .35s ease,transform 1.65s cubic-bezier(.16,.68,.22,1);
+}
+.hero-actions .order-copy:hover::before,
+.hero-actions .order-copy:focus-visible::before{
+  opacity:1;
+  transform:scale(1.18) rotate(9deg);
+}
+.hero-actions .order-copy:hover,
+.hero-actions .order-copy:focus-visible{
+  background:#f7edf7;
+  border-color:#9c70a3;
+  box-shadow:0 11px 26px rgba(84,36,86,.2);
+}
+.hero-actions .order-copy:hover span,
+.hero-actions .order-copy:focus-visible span{
+  transform:rotate(100deg) scale(1.3);
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-actions .order-copy,.hero-actions .order-copy::before{transition:none}
+}
