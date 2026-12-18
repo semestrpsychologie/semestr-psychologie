@@ -104,3 +104,10 @@
   .hero-cover .pdf-cover{margin-right:29px}
   .issue-card .pdf-cover{margin-right:23px}
 }
+
+/* Softer corners across the interface */
+.button,nav .contact-link{border-radius:7px}
+.team article,.issue-card,.issue,.avatar,.placeholder>b,.contact-row,.contact-link{border-radius:8px}
+.team article{border:1px solid #e2d9e3}
+.role-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.role-badge{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #d8c6d9;border-radius:6px;color:var(--p);background:#faf6fa;font:600 8px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase}
