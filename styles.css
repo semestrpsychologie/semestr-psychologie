@@ -348,3 +348,45 @@
 @media(max-width:760px){
   .team-hierarchy{padding:14px;background-size:auto 100%;background-position:center}
 }
+
+
+/* Small watercolor accents in the opening section, echoing the editorial team artwork. */
+.hero{
+  position:relative;
+  isolation:isolate;
+}
+.hero::before,
+.hero::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  background-image:url("assets/editorial-watercolor.svg");
+  background-repeat:no-repeat;
+  opacity:.34;
+  filter:saturate(.82);
+}
+.hero::before{
+  width:190px;
+  height:145px;
+  left:1.5%;
+  top:7%;
+  background-size:360px 203px;
+  background-position:12% 8%;
+  transform:rotate(-13deg);
+  mask-image:radial-gradient(ellipse,#000 34%,transparent 73%);
+}
+.hero::after{
+  width:230px;
+  height:175px;
+  right:1%;
+  bottom:3%;
+  background-size:440px 248px;
+  background-position:88% 82%;
+  transform:rotate(11deg);
+  mask-image:radial-gradient(ellipse,#000 30%,transparent 72%);
+}
+@media(max-width:760px){
+  .hero::before{width:125px;height:100px;left:-3%;top:2%;opacity:.25}
+  .hero::after{width:150px;height:115px;right:-4%;bottom:1%;opacity:.25}
+}
