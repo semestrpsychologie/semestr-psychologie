@@ -34,3 +34,11 @@
   .hero-cover .pdf-cover{margin-right:23px}
   .issue-card .pdf-cover{margin-right:18px}
 }
+
+/* Editorial team list */
+.team{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.team article{min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:7px;border:1px solid var(--line)}
+.team h3{margin:0;font-size:20px}
+.team article small{font-size:8px;letter-spacing:.13em}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.team article{display:flex;min-height:82px;padding:17px}.team h3{font-size:18px}}
